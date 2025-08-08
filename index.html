@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campo Arcade 5v5</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="intro">
+  <img src="logo_mordisco.png" alt="Mordisco FC" />
+</div>
+
+
+
+  <!-- Marcador digital arriba -->
+  <div id="marcador-digital">
+    <div class="equipo">
+      <div class="puntos" id="goles-rojo">00</div>
+      <button class="boton" id="sumar-rojo">+</button>
+    </div>
+
+    <button id="reiniciar" class="reiniciar" title="Reiniciar marcador">🔁</button>
+
+    <div class="equipo">
+      <button class="boton" id="sumar-azul">+</button>
+      <div class="puntos" id="goles-azul">00</div>
+    </div>
+  </div>
+
+  <!-- Campo con jugadores -->
+  <div id="campo">
+    <div class="banda-derecha"></div>
+    <div class="area-portero izquierda"></div>
+    <div class="area-portero derecha"></div>
+
+    <!-- Jugadores Rojos -->
+    <div class="jugador rojo" id="r1" style="top:15%; left:15%;"><span class="nombre">R1</span><span class="nota">0.0</span></div>
+    <div class="jugador rojo" id="r2" style="top:30%; left:20%;"><span class="nombre">R2</span><span class="nota">0.0</span></div>
+    <div class="jugador rojo verde" id="r3" style="top:50%; left:10%;"><span class="nombre">R3</span><span class="nota">0.0</span></div>
+    <div class="jugador rojo" id="r4" style="top:70%; left:25%;"><span class="nombre">R4</span><span class="nota">0.0</span></div>
+    <div class="jugador rojo" id="r5" style="top:85%; left:15%;"><span class="nombre">R5</span><span class="nota">0.0</span></div>
+
+    <!-- Jugadores Azules -->
+    <div class="jugador azul" id="a1" style="top:15%; left:85%;"><span class="nombre">A1</span><span class="nota">0.0</span></div>
+    <div class="jugador azul" id="a2" style="top:30%; left:75%;"><span class="nombre">A2</span><span class="nota">0.0</span></div>
+    <div class="jugador azul amarillo" id="a3" style="top:50%; left:90%;"><span class="nombre">A3</span><span class="nota">0.0</span></div>
+    <div class="jugador azul" id="a4" style="top:70%; left:80%;"><span class="nombre">A4</span><span class="nota">0.0</span></div>
+    <div class="jugador azul" id="a5" style="top:85%; left:85%;"><span class="nombre">A5</span><span class="nota">0.0</span></div>
+  </div>
+
+  <!-- Editor desplegable de nombres y notas (abajo del campo) -->
+  <div id="editor">
+    <div class="columna" id="columna-rojos">
+      <div class="button toggle-header rojo-btn">
+        <a href="#">Rojos</a>
+      </div>
+      <div class="contenido"></div>
+    </div>
+
+    <div class="columna" id="columna-azules">
+      <div class="button toggle-header azul-btn">
+        <a href="#">Azules</a>
+      </div>
+      <div class="contenido"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

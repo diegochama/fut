@@ -1,0 +1,549 @@
+@font-face {
+  font-family: 'PressStart2P';
+  src: url('fonts/PressStart2P-Regular.ttf') format('truetype');
+}
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('background-campo-retro.png');
+  background-repeat: repeat;
+  background-attachment: fixed;
+  background-size: 200px;
+  background-position: center;
+  font-family: 'PressStart2P', sans-serif;
+  overflow-x: hidden;
+  
+}
+
+
+
+
+input {
+  font-family: 'PressStart2P', sans-serif;
+  font-size: 8px;
+}
+
+.nombre, .nota {
+  font-family: 'PressStart2P', sans-serif;
+  font-size: 9px;
+  text-align: center;
+}
+
+#campo {
+  width: 100vw;
+  max-height: 100vh;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  background: repeating-linear-gradient(
+    to right,
+    #006400,
+    #006400 10%,
+    #228B22 10%,
+    #228B22 20%
+  );
+  position: relative;
+  border: 4px solid white;
+  box-shadow: 0 0 10px #000;
+  z-index: 1;
+}
+
+#campo::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+#campo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: white;
+  z-index: 1;
+}
+
+.banda-derecha {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: white;
+  z-index: 1;
+}
+
+.jugador {
+  image-rendering: pixelated;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 45px;
+  height: 45px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.rojo { background-image: url("sprite_rojo_pixel.png"); }
+.azul { background-image: url("sprite_azul_pixel.png"); }
+.verde { background-image: url("sprite_verde_pixel.png"); }
+.amarillo { background-image: url("sprite_amarillo_pixel.png"); }
+
+.nombre {
+  position: absolute;
+  top: -14px;
+  width: 100%;
+  color: white;
+}
+
+.nota {
+  position: absolute;
+  bottom: -14px;
+  width: 100%;
+  color: white;
+}
+
+#editor {
+  width: 100vw;
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.columna {
+  flex: 1;
+  background: #222;
+  padding: 5px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.columna .fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.columna .fila input[type="text"] {
+  box-sizing: border-box;
+  width: 70%;
+  font-size: 10px;
+}
+
+.columna .fila input[type="number"] {
+  box-sizing: border-box;
+  width: 30%;
+  font-size: 10px;
+}
+
+#marcador-digital {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: black;
+  padding: 5px 0;
+  font-family: 'PressStart2P', sans-serif;
+  border-top: 2px solid white;
+}
+
+#marcador-digital .equipo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#marcador-digital .etiqueta {
+  font-size: 12px;
+  color: red;
+}
+
+#marcador-digital .puntos {
+  font-size: 16px;
+  color: red;
+  background: #111;
+  padding: 3px 6px;
+  border: 1px solid red;
+  min-width: 32px;
+  text-align: center;
+}
+
+#marcador-digital .boton {
+  font-size: 12px;
+  padding: 1px 6px;
+  background: #222;
+  color: red;
+  border: 1px solid red;
+  cursor: pointer;
+}
+
+#marcador-digital .boton:hover {
+  background: #400000;
+}
+
+#marcador-digital .reiniciar {
+  font-size: 14px;
+  padding: 3px 8px;
+  background: #222;
+  color: white;
+  border: 1px solid white;
+  cursor: pointer;
+}
+
+/* Botones desplegables ROJOS / AZULES */
+.toggle-header {
+  font-family: 'PressStart2P', sans-serif;
+  font-size: 10px;
+  background: #333;
+  color: white;
+  padding: 4px 8px;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+  border: none;
+  outline: none;
+}
+
+.columna .contenido {
+  max-height: 220px; /* espacio ya reservado, puedes ajustar */
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.columna:not(.abierto) .contenido {
+  max-height: 0;
+}
+
+
+.columna.abierto .contenido {
+  max-height: 500px;
+}
+
+/* Botón tipo arcade */
+.button {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 5px auto;
+  text-align: center;
+  border: none;
+  outline: none;
+}
+
+.button a {
+  color: white;
+  font-family: 'PressStart2P', Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 10px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  padding: 6px 12px;
+  border: none;
+  outline: none;
+  text-shadow: 0px 1px 0px #000;
+  box-shadow: inset 0 1px 0 #FFE5C4, 0 4px 0 #222;
+  border-radius: 5px;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+.button a:active {
+  top: 4px;
+  box-shadow: inset 0 1px 0 #FFE5C4, inset 0 -3px 0 #000;
+}
+
+.button a:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Colores arcade por equipo */
+.rojo-btn a {
+  background-color: #D13232;
+}
+
+.rojo-btn a:active {
+  background-color: #9e1d1d;
+}
+
+.azul-btn a {
+  background-color: #2E79C7;
+}
+
+.azul-btn a:active {
+  background-color: #1b4e85;
+}
+
+/* Sombra inferior decorativa */
+.button:after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  padding: 4px;
+  position: absolute;
+  bottom: -8px;
+  left: -4px;
+  z-index: -1;
+  background-color: #2B1800;
+  border-radius: 5px;
+}
+
+/* Animación acordeón */
+@keyframes despliegue {
+  from { opacity: 0; transform: scaleY(0.9); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+.area-portero {
+  position: absolute;
+  width: 40px;         /* reducido */
+  height: 80px;        /* reducido */
+  border: 2px solid white;
+  background: transparent;
+  z-index: 1;
+}
+
+.area-portero.izquierda {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0 40px 40px 0;
+  border-left: none;
+}
+
+.area-portero.derecha {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 40px 0 0 40px;
+  border-right: none;
+}
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+#intro {
+  position: fixed;
+  inset: 0;
+  background: black;
+  color: white;
+  font-family: 'PressStart2P', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  flex-direction: column;
+  text-align: center;
+  
+}
+
+.intro-contenido {
+  animation: aparecer 1s ease-in-out;
+}
+
+.presenta {
+  font-size: 12px;
+  animation: parpadeo 1s steps(2, start) infinite;
+}
+
+.titulo-intro {
+  font-size: 20px;
+  margin: 20px 0;
+  animation: zoomIn 1s ease-in-out forwards;
+}
+
+.empezar {
+  font-size: 10px;
+  animation: parpadeo 1s steps(2, start) infinite;
+}
+
+/* Animaciones */
+@keyframes parpadeo {
+  to { visibility: hidden; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; display: none; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#editor {
+  height: 260px; /* Altura fija calculada para los botones + inputs */
+  overflow: hidden;
+}
+
+.columna .contenido {
+  max-height: 220px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.columna:not(.abierto) .contenido {
+  max-height: 0;
+}
+#marcador-con-botones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 5px 0;
+  background: black;
+  border-top: 2px solid white;
+}
+
+#marcador-con-botones .columna {
+  max-width: 120px;
+  flex-shrink: 0;
+}
+#barra-central {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  background: black;
+  padding: 10px 0;
+  flex-wrap: nowrap;
+}
+
+/* Botón + lista desplegable */
+.columna.desplegable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.columna.desplegable .contenido {
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+/* Cuando se abre la columna */
+.columna.abierto .contenido {
+  max-height: 500px;
+}
+
+/* Direcciones distintas */
+.columna.desplegable.izquierda .contenido {
+  align-items: flex-start;
+}
+
+.columna.desplegable.derecha .contenido {
+  align-items: flex-end;
+}
+#barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px;
+  gap: 10px;
+  flex-wrap: nowrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#barra-superior .columna {
+  width: 30%;
+}
+
+#marcador-digital {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  background: black;
+  padding: 5px 10px;
+  font-family: 'PressStart2P', sans-serif;
+  border: 2px solid white;
+}
+#marcador-digital {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: black;
+  padding: 8px;
+  font-family: 'PressStart2P', sans-serif;
+  border-bottom: 2px solid white;
+  position: relative;
+  z-index: 10;
+  flex-direction: row;
+}
+
+#campo {
+  margin-top: 0; /* sin separación extra arriba */
+}
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: black;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fondoFlash 1s ease-out;
+}
+
+#intro img {
+  width: 200px;
+  image-rendering: pixelated;
+  animation: zoomRetro 1.4s ease-out;
+  filter: drop-shadow(2px 2px 2px white);
+}
+
+/* Animación tipo retro */
+@keyframes zoomRetro {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Flash inicial de pantalla retro */
+@keyframes fondoFlash {
+  0% {
+    background: white;
+  }
+  100% {
+    background: black;
+  }
+}
